@@ -1,5 +1,10 @@
 # Peedicting AHF in CT scans
 
+## Prerequisites
+
+1. Download and install [uv](https://docs.astral.sh/uv/getting-started/installation/).
+2. Clone the repository `git clone https://github.com/orting/breathct.git`
+
 ## Feature extraction
 1. Copy your images to `data/images`. It should be in `.nii.gz` format.
 
