@@ -1,0 +1,9 @@
+[project]
+name = "breathct"
+version = "0.1.0"
+description = "Predicting risk of acute heart failure from chest CT"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "totalsegmentator>=2.12.0",
+]
