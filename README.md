@@ -15,3 +15,14 @@ uv run main.py --segment
 uv run main.py --merge
 uv run main.py --extract
 ```
+
+## Prediction
+1. Copy you patient info to `data/patient_info.csv`. It must have columns
+   - name : Matching the image name without `.nii.gz` suffix
+   - pid : Patient id (One unique pid per patient)
+   - age : Age of patient at time of scan
+
+```
+uv run main.py --predict
+```
+This will produce `data/preds.csv` containing a prediction for each `pid`.

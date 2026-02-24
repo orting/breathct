@@ -17,7 +17,6 @@ def extract_features(
 ):
     header = [
         'name',
-        'total_lung_vol', # ok
         'boundary',       # ok
         'pleura_ratio',   # ok
         'la_vol',         # ok
@@ -32,7 +31,7 @@ def extract_features(
     ]
     os.makedirs(outdir, exist_ok=True)
     outpath = os.path.join(outdir, "features.csv")
-    logpath = os.path.join(outdir, "log.txt")
+    logpath = os.path.join(outdir, "feature_extraction_log.txt")
     with (open(outpath, 'w', newline='', encoding='utf-8') as outfile,
           open(logpath, 'w', newline='\n', encoding='utf-8') as logfile):
         print('reason,name', file=logfile)
@@ -104,9 +103,8 @@ def process(args):
         only_lung = np.logical_and(lungs, np.logical_not(pleura))
 
         heart_vol = heart.sum()
-        measurements['total_lung_vol'] = total_lung.sum()
         measurements['pleura_vol'] = pleura.sum()
-        measurements['pleura_ratio'] = measurements['pleura_vol'] / measurements['total_lung_vol']
+        measurements['pleura_ratio'] = measurements['pleura_vol'] / total_lung_vol
         measurements['la_vol'] = la.sum()
         measurements['ra_vol'] = ra.sum()
         measurements['heart_Z_abs'] = np.abs(0.6745 * (heart_vol - heart_Z_median) / heart_Z_mad)
@@ -172,7 +170,6 @@ def meassure_heart_Z_abs(heart_vol, ref_median, ref_mad):
 def normalize(row):
     normalization = {
         ## Volumes in liter
-        'total_lung_vol' : 1e-6,
         'pleura_vol' : 1e-6,
         'la_vol' : 1e-6,
         'ra_vol' : 1e-6,
